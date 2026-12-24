@@ -1,0 +1,105 @@
+/// All report measures.
+table _Measures
+
+	/// Jobs named in notices, by notice date.
+	measure 'Jobs' = SUM(Notice[Jobs])
+		formatString: #,0
+
+	/// Number of notices, by notice date.
+	measure 'Notices' = COUNTROWS(Notice)
+		formatString: #,0
+
+	/// Latest notice date in the data.
+	measure 'Data To' = CALCULATE(MAX(Notice[Notice Date]), REMOVEFILTERS())
+		formatString: d mmm yyyy
+
+	/// Year chosen on the page.
+	measure 'Selected Year' = MAX('Date'[Year])
+		formatString: 0
+
+	/// Last month and day to compare. The latest year is part complete, so earlier years are cut at the same day.
+	measure 'Year Cutoff' = IF([Selected Year] = YEAR([Data To]), MONTH([Data To]) * 100 + DAY([Data To]), 1231)
+		formatString: 0
+
+	/// Jobs in the year before, up to the same day.
+	measure 'Jobs Prior Year' = VAR _y = [Selected Year] VAR _cut = [Year Cutoff] RETURN CALCULATE([Jobs], REMOVEFILTERS('Date'[Year]), 'Date'[Year] = _y - 1, KEEPFILTERS('Date'[Month Day] <= _cut))
+		formatString: #,0
+
+	/// Change on the same period of the year before.
+	measure 'Jobs Change %' = DIVIDE([Jobs] - [Jobs Prior Year], [Jobs Prior Year])
+		formatString: +0%;-0%;0%
+
+	/// Change, or a note when there is no earlier year.
+	measure 'Jobs Change Text' = IF(ISBLANK([Jobs Prior Year]), "No earlier data", FORMAT([Jobs Change %], "+0%;-0%;0%"))
+
+	/// Label under the change figure.
+	measure 'Label Change' = "Jobs vs same period of " & ([Selected Year] - 1) & IF(ISBLANK([Jobs Prior Year]), "", " (" & FORMAT([Jobs Prior Year], "#,0") & ")")
+
+	/// Jobs in the largest single notice.
+	measure 'Largest Notice Jobs' = MAX(Notice[Jobs])
+		formatString: #,0
+
+	/// Names the largest notice. Ties show the first site alphabetically.
+	measure 'Label Largest' = VAR _m = [Largest Notice Jobs] VAR _s = CALCULATE(MIN(Notice[Job Site]), Notice[Jobs] = _m) RETURN "Largest notice: " & IF(LEN(_s) > 38, LEFT(_s, 36) & UNICHAR(8230), _s)
+
+	/// Jobs, for the ten highest cities only.
+	measure 'Top City Jobs' = VAR _r = RANKX(ALLSELECTED(Location[City]), [Jobs], , DESC, DENSE) RETURN IF(_r <= 10, [Jobs])
+		formatString: #,0
+
+	/// Jobs placed by notice date or by layoff date, as chosen on the page. Undated layoffs are left out of the second.
+	measure 'Jobs By Basis' = IF(SELECTEDVALUE('Date Basis'[Basis], "Notice date") = "Layoff date", CALCULATE([Jobs], USERELATIONSHIP(Notice[Layoff Date], 'Date'[Date]), KEEPFILTERS(NOT ISBLANK('Date'[Date]))), [Jobs])
+		formatString: #,0
+
+	/// As above, leaving out the 2020 COVID spike that would flatten every other month.
+	measure 'Jobs By Basis Since 2021' = CALCULATE([Jobs By Basis], KEEPFILTERS('Date'[Year] >= 2021))
+		formatString: #,0
+
+	/// Jobs since 2021, for the eight highest workforce areas only.
+	measure 'Top Area Jobs' = VAR _r = RANKX(ALLSELECTED(Location[Workforce Area]), [Jobs Since 2021], , DESC, DENSE) RETURN IF(_r <= 8, [Jobs Since 2021])
+		formatString: #,0
+
+	/// Jobs by notice date, 2021 onwards.
+	measure 'Jobs Since 2021' = CALCULATE([Jobs], KEEPFILTERS('Date'[Year] >= 2021))
+		formatString: #,0
+
+	/// Jobs that cannot be placed by layoff date.
+	measure 'Jobs Without Layoff Date' = CALCULATE([Jobs], ISBLANK(Notice[Layoff Date]))
+		formatString: #,0
+
+	/// Cell colour in the month table.
+	measure 'Heat Colour' = VAR _v = [Jobs By Basis] RETURN SWITCH(TRUE(), ISBLANK(_v) || NOT ISINSCOPE('Date'[Month]), "#FFFFFF", _v >= 10000, "#232C66", _v >= 4000, "#4A5BD4", _v >= 2000, "#A9B2DE", _v >= 1000, "#CFD5F5", "#ECEFFB")
+
+	/// Readable text on the cell colour.
+	measure 'Heat Text Colour' = IF(ISINSCOPE('Date'[Month]) && [Jobs By Basis] >= 4000, "#FFFFFF", "#171B34")
+
+	measure 'Title Overview' = "Texas layoff notices, " & [Selected Year] & IF([Selected Year] = YEAR([Data To]), " to " & FORMAT([Data To], "d mmmm"), "")
+
+	measure 'Title Months' = "Jobs by month, " & [Selected Year] & IF(ISBLANK([Jobs Prior Year]), "", " against " & ([Selected Year] - 1))
+
+	measure 'Sub Months' = IF([Selected Year] = YEAR([Data To]), "Both years stop at " & FORMAT([Data To], "d mmmm") & ", so the comparison is like for like", "By notice date")
+
+	measure 'Title Cities' = VAR _c = TOPN(1, ALLSELECTED(Location[City]), [Jobs], DESC, Location[City], ASC) VAR _s = DIVIDE(CALCULATE([Jobs], _c), [Jobs]) RETURN MAXX(_c, Location[City]) & " has the most jobs affected (" & FORMAT(_s, "0%") & ")"
+
+	measure 'Title Basis Years' = "Jobs by year of " & LOWER(SELECTEDVALUE('Date Basis'[Basis], "Notice date"))
+
+	measure 'Title Basis Months' = "Jobs by month of " & LOWER(SELECTEDVALUE('Date Basis'[Basis], "Notice date")) & ", 2021 onwards"
+
+	measure 'Sub Basis' = IF(SELECTEDVALUE('Date Basis'[Basis], "Notice date") = "Layoff date", "Includes planned future layoffs. Leaves out " & FORMAT([Jobs Without Layoff Date], "#,0") & " jobs with no usable layoff date", "When the notice was filed. " & YEAR([Data To]) & " runs to " & FORMAT([Data To], "d mmmm"))
+
+	measure 'Check Rows' = IF(SUM(Reconciliation[Kept Rows]) = COUNTROWS(Notice) && SUM(Reconciliation[Rows In File]) = SUM(Reconciliation[Repeated Rows]) + SUM(Reconciliation[Duplicate Rows]) + SUM(Reconciliation[Superseded Rows]) + SUM(Reconciliation[Kept Rows]), "● Every row in the state files is kept or explained", "▼ Rows do not reconcile")
+
+	measure 'Check Jobs' = IF(SUM(Reconciliation[Kept Jobs]) = [Jobs] && SUM(Reconciliation[Jobs In File]) = SUM(Reconciliation[Repeated Jobs]) + SUM(Reconciliation[Duplicate Jobs]) + SUM(Reconciliation[Superseded Jobs]) + SUM(Reconciliation[Kept Jobs]), "● Every job in the state files is kept or explained", "▼ Jobs do not reconcile")
+
+	measure 'Check Years' = IF(SUMX(ALL('Date'[Year]), [Jobs]) = CALCULATE([Jobs], ALL('Date')), "● Years add up to the total by notice date", "▼ Years do not add up by notice date")
+
+	measure 'Check Layoff Dates' = IF(CALCULATE(SUMX(VALUES('Date'[Year]), [Jobs]), USERELATIONSHIP(Notice[Layoff Date], 'Date'[Date]), NOT ISBLANK('Date'[Date])) + [Jobs Without Layoff Date] = [Jobs], "● Dated plus undated layoffs equal the total", "▼ Layoff dates do not add up")
+
+	column Placeholder
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+	partition _Measures = m
+		mode: import
+		source = #table(type table [Placeholder = text], {{""}})

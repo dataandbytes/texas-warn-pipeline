@@ -1,0 +1,133 @@
+{
+  "name": "TexasWarn-7728bf9a.json",
+  "dataColors": [
+    "#4A5BD4",
+    "#C9761B",
+    "#A8439A",
+    "#D1432F",
+    "#2F8F4E",
+    "#8A6D3B",
+    "#161B3D",
+    "#8A5A00"
+  ],
+  "good": "#0089A0",
+  "neutral": "#C9761B",
+  "bad": "#D1432F",
+  "maximum": "#232C66",
+  "center": "#8F9BF0",
+  "minimum": "#E9ECFA",
+  "null": "#C9CDDA",
+  "foreground": "#171B34",
+  "foregroundNeutralSecondary": "#5C6378",
+  "foregroundNeutralTertiary": "#959DB3",
+  "background": "#FFFFFF",
+  "backgroundLight": "#F5F6FA",
+  "backgroundNeutral": "#E2E5EE",
+  "tableAccent": "#4A5BD4",
+  "hyperlink": "#4A5BD4",
+  "visitedHyperlink": "#2F8F4E",
+  "textClasses": {
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 22,
+      "color": "#171B34"
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#171B34"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 11,
+      "color": "#171B34"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 9,
+      "color": "#5C6378"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#E2E5EE"
+              }
+            },
+            "radius": 6
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ],
+        "visualHeader": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F5F6FA"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "outspace": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F5F6FA"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    },
+    "tableEx": {
+      "*": {
+        "columnHeaders": [
+          {
+            "autoSizeColumnWidth": true,
+            "columnAdjustment": "growToFit"
+          }
+        ]
+      }
+    },
+    "pivotTable": {
+      "*": {
+        "columnHeaders": [
+          {
+            "autoSizeColumnWidth": true,
+            "columnAdjustment": "growToFit"
+          }
+        ]
+      }
+    }
+  }
+}

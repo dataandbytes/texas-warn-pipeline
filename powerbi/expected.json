@@ -1,0 +1,182 @@
+[
+  {
+    "name": "Total jobs",
+    "dax": "[Jobs]",
+    "expected": 207869
+  },
+  {
+    "name": "Total notices",
+    "dax": "[Notices]",
+    "expected": 2293
+  },
+  {
+    "name": "2019 jobs by layoff date",
+    "dax": "CALCULATE([Jobs By Basis], 'Date'[Year] = 2019, 'Date Basis'[Basis] = \"Layoff date\") + 0",
+    "expected": 49
+  },
+  {
+    "name": "2020 jobs by notice date",
+    "dax": "CALCULATE([Jobs], 'Date'[Year] = 2020)",
+    "expected": 90990
+  },
+  {
+    "name": "2020 notices",
+    "dax": "CALCULATE([Notices], 'Date'[Year] = 2020)",
+    "expected": 1206
+  },
+  {
+    "name": "2020 jobs, year before to same day",
+    "dax": "CALCULATE([Jobs Prior Year], 'Date'[Year] = 2020) + 0",
+    "expected": 0
+  },
+  {
+    "name": "2020 jobs by layoff date",
+    "dax": "CALCULATE([Jobs By Basis], 'Date'[Year] = 2020, 'Date Basis'[Basis] = \"Layoff date\") + 0",
+    "expected": 89403
+  },
+  {
+    "name": "2021 jobs by notice date",
+    "dax": "CALCULATE([Jobs], 'Date'[Year] = 2021)",
+    "expected": 13413
+  },
+  {
+    "name": "2021 notices",
+    "dax": "CALCULATE([Notices], 'Date'[Year] = 2021)",
+    "expected": 123
+  },
+  {
+    "name": "2021 jobs, year before to same day",
+    "dax": "CALCULATE([Jobs Prior Year], 'Date'[Year] = 2021) + 0",
+    "expected": 90990
+  },
+  {
+    "name": "2021 jobs by layoff date",
+    "dax": "CALCULATE([Jobs By Basis], 'Date'[Year] = 2021, 'Date Basis'[Basis] = \"Layoff date\") + 0",
+    "expected": 13823
+  },
+  {
+    "name": "2022 jobs by notice date",
+    "dax": "CALCULATE([Jobs], 'Date'[Year] = 2022)",
+    "expected": 7303
+  },
+  {
+    "name": "2022 notices",
+    "dax": "CALCULATE([Notices], 'Date'[Year] = 2022)",
+    "expected": 86
+  },
+  {
+    "name": "2022 jobs, year before to same day",
+    "dax": "CALCULATE([Jobs Prior Year], 'Date'[Year] = 2022) + 0",
+    "expected": 13413
+  },
+  {
+    "name": "2022 jobs by layoff date",
+    "dax": "CALCULATE([Jobs By Basis], 'Date'[Year] = 2022, 'Date Basis'[Basis] = \"Layoff date\") + 0",
+    "expected": 6755
+  },
+  {
+    "name": "2023 jobs by notice date",
+    "dax": "CALCULATE([Jobs], 'Date'[Year] = 2023)",
+    "expected": 24000
+  },
+  {
+    "name": "2023 notices",
+    "dax": "CALCULATE([Notices], 'Date'[Year] = 2023)",
+    "expected": 224
+  },
+  {
+    "name": "2023 jobs, year before to same day",
+    "dax": "CALCULATE([Jobs Prior Year], 'Date'[Year] = 2023) + 0",
+    "expected": 7303
+  },
+  {
+    "name": "2023 jobs by layoff date",
+    "dax": "CALCULATE([Jobs By Basis], 'Date'[Year] = 2023, 'Date Basis'[Basis] = \"Layoff date\") + 0",
+    "expected": 24262
+  },
+  {
+    "name": "2024 jobs by notice date",
+    "dax": "CALCULATE([Jobs], 'Date'[Year] = 2024)",
+    "expected": 27627
+  },
+  {
+    "name": "2024 notices",
+    "dax": "CALCULATE([Notices], 'Date'[Year] = 2024)",
+    "expected": 237
+  },
+  {
+    "name": "2024 jobs, year before to same day",
+    "dax": "CALCULATE([Jobs Prior Year], 'Date'[Year] = 2024) + 0",
+    "expected": 24000
+  },
+  {
+    "name": "2024 jobs by layoff date",
+    "dax": "CALCULATE([Jobs By Basis], 'Date'[Year] = 2024, 'Date Basis'[Basis] = \"Layoff date\") + 0",
+    "expected": 27056
+  },
+  {
+    "name": "2025 jobs by notice date",
+    "dax": "CALCULATE([Jobs], 'Date'[Year] = 2025)",
+    "expected": 24869
+  },
+  {
+    "name": "2025 notices",
+    "dax": "CALCULATE([Notices], 'Date'[Year] = 2025)",
+    "expected": 288
+  },
+  {
+    "name": "2025 jobs, year before to same day",
+    "dax": "CALCULATE([Jobs Prior Year], 'Date'[Year] = 2025) + 0",
+    "expected": 27627
+  },
+  {
+    "name": "2025 jobs by layoff date",
+    "dax": "CALCULATE([Jobs By Basis], 'Date'[Year] = 2025, 'Date Basis'[Basis] = \"Layoff date\") + 0",
+    "expected": 24286
+  },
+  {
+    "name": "2026 jobs by notice date",
+    "dax": "CALCULATE([Jobs], 'Date'[Year] = 2026)",
+    "expected": 19667
+  },
+  {
+    "name": "2026 notices",
+    "dax": "CALCULATE([Notices], 'Date'[Year] = 2026)",
+    "expected": 129
+  },
+  {
+    "name": "2026 jobs, year before to same day",
+    "dax": "CALCULATE([Jobs Prior Year], 'Date'[Year] = 2026) + 0",
+    "expected": 24459
+  },
+  {
+    "name": "2026 jobs by layoff date",
+    "dax": "CALCULATE([Jobs By Basis], 'Date'[Year] = 2026, 'Date Basis'[Basis] = \"Layoff date\") + 0",
+    "expected": 20187
+  },
+  {
+    "name": "2027 jobs by layoff date",
+    "dax": "CALCULATE([Jobs By Basis], 'Date'[Year] = 2027, 'Date Basis'[Basis] = \"Layoff date\") + 0",
+    "expected": 1264
+  },
+  {
+    "name": "All jobs by layoff date",
+    "dax": "CALCULATE([Jobs By Basis], 'Date Basis'[Basis] = \"Layoff date\")",
+    "expected": 207085
+  },
+  {
+    "name": "Fort Worth jobs",
+    "dax": "CALCULATE([Jobs], Location[City] = \"Fort Worth\")",
+    "expected": 11129
+  },
+  {
+    "name": "Corpus Christi jobs",
+    "dax": "CALCULATE([Jobs], Location[City] = \"Corpus Christi\")",
+    "expected": 1215
+  },
+  {
+    "name": "Houston jobs",
+    "dax": "CALCULATE([Jobs], Location[City] = \"Houston\")",
+    "expected": 33272
+  }
+]

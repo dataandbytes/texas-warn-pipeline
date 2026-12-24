@@ -1,0 +1,10 @@
+rule,issue,treatment,rows,jobs
+carried_over,Prior-year notice repeated in a later file,Excluded; the notice year's own file is used,225,24009
+duplicate,Row identical in all eight columns,Excluded; first copy kept,5,274
+superseded,"Original of an updated notice, same job count",Excluded; the update is used,2,1870
+update_unmatched,"Marked updated, no original with same job count",Kept; may overlap an earlier notice,7,315
+jobs_missing,Job count is blank,Kept as a notice; adds no jobs,3,0
+layoff_date_missing,Layoff date is blank,Kept; absent from layoff-date views,6,381
+layoff_date_implausible,Layoff date over 730 days from notice,Date blanked; notice kept,4,403
+late_notice,Notice over 180 days after the layoff,Kept unchanged; flagged for review,25,4957
+name_standardised,City or workforce area spelled differently,Mapped using aliases.csv,102,11369

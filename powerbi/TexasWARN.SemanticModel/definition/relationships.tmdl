@@ -1,0 +1,16 @@
+relationship 'Notice date'
+	fromColumn: Notice.'Notice Date'
+	toColumn: Date.Date
+
+relationship 'Layoff date'
+	isActive: false
+	fromColumn: Notice.'Layoff Date'
+	toColumn: Date.Date
+
+relationship Location
+	fromColumn: Notice.'Location Key'
+	toColumn: Location.'Location Key'
+
+relationship 'Source file'
+	fromColumn: Notice.'Source Year'
+	toColumn: Reconciliation.'Source Year'

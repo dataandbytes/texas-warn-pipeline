@@ -1,0 +1,51 @@
+/// Each cleaning rule and how many rows it touched.
+table 'Data Quality'
+
+	column 'Rule No'
+		dataType: int64
+		isKey
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Rule No
+
+	column 'Issue'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Issue
+		sortByColumn: 'Rule No'
+
+	column 'Treatment'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Treatment
+
+	column 'Rows'
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Rows
+
+	column 'Jobs Involved'
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Jobs Involved
+
+	partition 'Data Quality' = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [#"Rule No" = Int64.Type, #"Issue" = Text.Type, #"Treatment" = Text.Type, #"Rows" = Int64.Type, #"Jobs Involved" = Int64.Type], {
+				        {1, "Prior-year notice repeated in a later file", "Excluded; the notice year's own file is used", 225, 24009},
+				        {2, "Row identical in all eight columns", "Excluded; first copy kept", 5, 274},
+				        {3, "Original of an updated notice, same job count", "Excluded; the update is used", 2, 1870},
+				        {4, "Marked updated, no original with same job count", "Kept; may overlap an earlier notice", 7, 315},
+				        {5, "Job count is blank", "Kept as a notice; adds no jobs", 3, 0},
+				        {6, "Layoff date is blank", "Kept; absent from layoff-date views", 6, 381},
+				        {7, "Layoff date over 730 days from notice", "Date blanked; notice kept", 4, 403},
+				        {8, "Notice over 180 days after the layoff", "Kept unchanged; flagged for review", 25, 4957},
+				        {9, "City or workforce area spelled differently", "Mapped using aliases.csv", 102, 11369}
+				    })
+				in
+				    Source

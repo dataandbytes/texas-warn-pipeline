@@ -1,0 +1,27 @@
+/// Switch on the Trends page.
+table 'Date Basis'
+
+	column 'Basis'
+		dataType: string
+		isKey
+		summarizeBy: none
+		sourceColumn: Basis
+		sortByColumn: 'Order'
+
+	column 'Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Order
+
+	partition 'Date Basis' = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [#"Basis" = Text.Type, #"Order" = Int64.Type], {
+				        {"Notice date", 1},
+				        {"Layoff date", 2}
+				    })
+				in
+				    Source

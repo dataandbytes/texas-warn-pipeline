@@ -1,0 +1,12 @@
+# One workbook per notice year, published by the Texas Workforce Commission.
+# Add a line each January when the new file appears on the page below.
+page = "https://www.twc.texas.gov/data-reports/warn-notice"
+
+[files]
+2020 = "https://www.twc.texas.gov/sites/default/files/oei/docs/warn-act-listings-2020-twc.xlsx"
+2021 = "https://www.twc.texas.gov/sites/default/files/oei/docs/warn-act-listings-2021-twc.xlsx"
+2022 = "https://www.twc.texas.gov/sites/default/files/oei/docs/warn-act-listings-2022-twc.xlsx"
+2023 = "https://www.twc.texas.gov/sites/default/files/oei/docs/warn-act-listings-2023-twc.xlsx"
+2024 = "https://www.twc.texas.gov/sites/default/files/oei/docs/warn-act-listings-2024-twc.xlsx"
+2025 = "https://www.twc.texas.gov/sites/default/files/oei/docs/warn-act-listings-2025-twc.xlsx"
+2026 = "https://www.twc.texas.gov/sites/default/files/oei/docs/warn-act-listings-2026-twc.xlsx"

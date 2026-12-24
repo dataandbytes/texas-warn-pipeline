@@ -1,0 +1,10 @@
+.tools/
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.pbi/
+build/
+.build-*/
+dist/
+.claude/settings.local.json

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "TexasWARN"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "b71d6856-f0c7-5ba5-a1cd-cf5af4ad57dd"
+  }
+}

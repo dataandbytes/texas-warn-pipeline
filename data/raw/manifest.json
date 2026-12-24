@@ -1,0 +1,58 @@
+{
+  "2020": {
+    "bytes": 82867,
+    "file": "warn-act-listings-2020-twc.xlsx",
+    "retrieved_at": "2026-12-24T17:48:36Z",
+    "rows": 1209,
+    "sha256": "1f400545fe625b0265913b4913978d4bd94d4af92706a7288ee9595140ee06e1",
+    "url": "https://www.twc.texas.gov/sites/default/files/oei/docs/warn-act-listings-2020-twc.xlsx"
+  },
+  "2021": {
+    "bytes": 21209,
+    "file": "warn-act-listings-2021-twc.xlsx",
+    "retrieved_at": "2026-12-24T17:48:36Z",
+    "rows": 123,
+    "sha256": "bd28d292125f430e8bbe36ac4df6594503415a84329c90c30a26afd18ce2141d",
+    "url": "https://www.twc.texas.gov/sites/default/files/oei/docs/warn-act-listings-2021-twc.xlsx"
+  },
+  "2022": {
+    "bytes": 15083,
+    "file": "warn-act-listings-2022-twc.xlsx",
+    "retrieved_at": "2026-12-24T17:48:36Z",
+    "rows": 86,
+    "sha256": "855ebb054212ef1ad27b6f4aaac6cd891a53ca2b276bd71df006cf1656d220fb",
+    "url": "https://www.twc.texas.gov/sites/default/files/oei/docs/warn-act-listings-2022-twc.xlsx"
+  },
+  "2023": {
+    "bytes": 24083,
+    "file": "warn-act-listings-2023-twc.xlsx",
+    "retrieved_at": "2026-12-24T17:48:36Z",
+    "rows": 225,
+    "sha256": "41158ac1badaa08c9b569fd4b8351a437ef3cc489a6b1b908b42ba4bc4354777",
+    "url": "https://www.twc.texas.gov/sites/default/files/oei/docs/warn-act-listings-2023-twc.xlsx"
+  },
+  "2024": {
+    "bytes": 46006,
+    "file": "warn-act-listings-2024-twc.xlsx",
+    "retrieved_at": "2026-12-24T17:48:36Z",
+    "rows": 464,
+    "sha256": "26f8c125e37a5b36267812225a036cac164e1933b2a7e0cd04153f620d50a4e4",
+    "url": "https://www.twc.texas.gov/sites/default/files/oei/docs/warn-act-listings-2024-twc.xlsx"
+  },
+  "2025": {
+    "bytes": 49071,
+    "file": "warn-act-listings-2025-twc.xlsx",
+    "retrieved_at": "2026-12-24T17:48:36Z",
+    "rows": 289,
+    "sha256": "a37bb622931eafc051a638fc4e4209508a1959a9caace320b95f30ae71a21278",
+    "url": "https://www.twc.texas.gov/sites/default/files/oei/docs/warn-act-listings-2025-twc.xlsx"
+  },
+  "2026": {
+    "bytes": 26530,
+    "file": "warn-act-listings-2026-twc.xlsx",
+    "retrieved_at": "2026-12-24T17:48:36Z",
+    "rows": 129,
+    "sha256": "2af485b9256e70caa20d7d07df4afbf2b886e5655c6d1a986d881311a7b010ec",
+    "url": "https://www.twc.texas.gov/sites/default/files/oei/docs/warn-act-listings-2026-twc.xlsx"
+  }
+}

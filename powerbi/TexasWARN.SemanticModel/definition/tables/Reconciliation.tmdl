@@ -1,0 +1,85 @@
+/// Rows and jobs in each state file, and what happened to them.
+table 'Reconciliation'
+
+	column 'Source Year'
+		dataType: int64
+		isKey
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Source Year
+
+	column 'Rows In File'
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Rows In File
+
+	column 'Repeated Rows'
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Repeated Rows
+
+	column 'Duplicate Rows'
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Duplicate Rows
+
+	column 'Superseded Rows'
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Superseded Rows
+
+	column 'Kept Rows'
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Kept Rows
+
+	column 'Jobs In File'
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Jobs In File
+
+	column 'Repeated Jobs'
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Repeated Jobs
+
+	column 'Duplicate Jobs'
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Duplicate Jobs
+
+	column 'Superseded Jobs'
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Superseded Jobs
+
+	column 'Kept Jobs'
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Kept Jobs
+
+	partition 'Reconciliation' = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [#"Source Year" = Int64.Type, #"Rows In File" = Int64.Type, #"Repeated Rows" = Int64.Type, #"Duplicate Rows" = Int64.Type, #"Superseded Rows" = Int64.Type, #"Kept Rows" = Int64.Type, #"Jobs In File" = Int64.Type, #"Repeated Jobs" = Int64.Type, #"Duplicate Jobs" = Int64.Type, #"Superseded Jobs" = Int64.Type, #"Kept Jobs" = Int64.Type], {
+				        {2020, 1209, 0, 3, 0, 1206, 91192, 0, 202, 0, 90990},
+				        {2021, 123, 0, 0, 0, 123, 13413, 0, 0, 0, 13413},
+				        {2022, 86, 0, 0, 0, 86, 7303, 0, 0, 0, 7303},
+				        {2023, 225, 0, 1, 0, 224, 24009, 0, 9, 0, 24000},
+				        {2024, 464, 225, 1, 1, 237, 51808, 24009, 63, 109, 27627},
+				        {2025, 289, 0, 0, 1, 288, 26630, 0, 0, 1761, 24869},
+				        {2026, 129, 0, 0, 0, 129, 19667, 0, 0, 0, 19667}
+				    })
+				in
+				    Source

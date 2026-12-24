@@ -1,0 +1,233 @@
+source_year,source_row,reason,notice_date,job_site,city,jobs
+2020,188,duplicate,2020-07-09,C. Baldwin Hotel - Curio Collection by Hilton,Houston,144
+2020,189,duplicate,2020-07-09,Visionworks #120,Katy,2
+2020,190,duplicate,2020-07-09,Pilot Thomas Logistics - Midland,Midland,56
+2023,14,duplicate,2023-11-27,Bandier Texas LLC.,Dallas,9
+2024,199,superseded,2024-03-14,Signify North America Corporation - Genlyte Thomas LLC,San Marcos,109
+2024,233,duplicate,2024-01-16,"WWL Vehicle Services Americas, Inc.",Houston,63
+2024,241,carried_over,2023-12-18,Custom Ink,Flower Mound,256
+2024,242,carried_over,2023-12-11,The International Paper Company Sabine Railroad,Orange,12
+2024,243,carried_over,2023-12-07,Masonite Coorporation,Greenville,75
+2024,244,carried_over,2023-12-04,Granite Peak Fabrication,Midland,89
+2024,245,carried_over,2023-12-04,DHL Supply Chain - Sugar Land,Sugar Land,10
+2024,246,carried_over,2023-12-04,DHL Supply Chain - Missouri City,Missouri City,50
+2024,247,carried_over,2023-12-04,"Matheson Flight Extenders, Inc.",Grapevine,92
+2024,248,carried_over,2023-12-01,Vmware Inc. River Place),Austin,577
+2024,249,carried_over,2023-11-27,Bandier Texas LLC.,Dallas,9
+2024,250,carried_over,2023-11-27,Covenant Aviation Security(George Bush Airport),Houston,64
+2024,251,carried_over,2023-11-27,Covenant Aviation Security (Hobby Airport),Houston,39
+2024,252,carried_over,2023-11-27,Cognizant Technology Solutions (Riata),Austin,65
+2024,253,carried_over,2023-11-27,Bandier Texas LLC.,Dallas,9
+2024,254,carried_over,2023-11-13,ADT Solar (Dallas),Dallas,53
+2024,255,carried_over,2023-11-10,Hyliion Inc,Cedar Park,150
+2024,256,carried_over,2023-11-08,CVS Health (Richardson),Richardson,2
+2024,257,carried_over,2023-11-08,CVS Health (Irving),Irving,2
+2024,258,carried_over,2023-11-08,CMA CGM (America) LLC,Dallas,64
+2024,259,carried_over,2023-11-08,10 Roads Express LLC.,Fort Worth,66
+2024,260,carried_over,2023-11-08,Whole Food Market (Midtown Houston),Houston,110
+2024,261,carried_over,2023-11-06,Walmart #1258,Fort Worth,363
+2024,262,carried_over,2023-11-06,Raytheon Technologies,Dallas,34
+2024,263,carried_over,2023-10-31,PVA Downtown,San Antonio,20
+2024,264,carried_over,2023-10-31,PVA Medical Center,San Antonio,10
+2024,265,carried_over,2023-10-31,Builders FirstSource (Grandview),Grandview,76
+2024,266,carried_over,2023-10-26,Cygnus Home Service LLC. (Abilene),Abilene,5
+2024,267,carried_over,2023-10-26,Cygnus Home Service LLC (Alvin),Alvin,6
+2024,268,carried_over,2023-10-26,Cygnus Home Service LLC. (Conroe),Conroe,9
+2024,269,carried_over,2023-10-26,Cygnus Home Service LLC. (Houston),Houston,13
+2024,270,carried_over,2023-10-26,Cygnus Home Services LLC. (Lubbock),Lubbock,8
+2024,271,carried_over,2023-10-26,Cygnus Home Services LLC. (Mt. Pleasant),Mt Pleasant,10
+2024,272,carried_over,2023-10-26,Cygnus Home Services LLC. (Nacogdoches),Nacogdoches,8
+2024,273,carried_over,2023-10-26,Cygnus Home Services LLC. (Odessa),Odessa,8
+2024,274,carried_over,2023-10-26,Cygnus Home Services LLC. (Pampa),Pampa,7
+2024,275,carried_over,2023-10-26,Cygnus Home Services LLC. (Round Rock),Round Rock,11
+2024,276,carried_over,2023-10-26,Cygnus Home Services LLC. (San Angelo),San Angelo,5
+2024,277,carried_over,2023-10-26,Cygnus Home Services LLC. (Schertz),Schertz,6
+2024,278,carried_over,2023-10-26,Cygnus Home Services LLC. (Sherman),Sherman,7
+2024,279,carried_over,2023-10-26,Cygnus Home Services LLC. (Waco),Waco,6
+2024,280,carried_over,2023-10-25,MV-Transportation Austin (North Yard),Austin,400
+2024,281,carried_over,2023-10-25,MV- Transportation Austin (South Yard),Austin,778
+2024,282,carried_over,2023-10-23,"Ericsson, Inc.",Plano,6
+2024,283,carried_over,2023-10-23,XTO Energy Inc. (Tyler),Tyler,1
+2024,284,carried_over,2023-10-23,XTO Energy Inc. (Jewett #2),Jewett,9
+2024,285,carried_over,2023-10-23,XTO Energy Inc. (Teague #2),Teague,11
+2024,286,carried_over,2023-10-23,XTO Energy Inc. (Donie #2),Donie,46
+2024,287,carried_over,2023-10-20,XTO Energy Inc. (Franklin),Franklin,15
+2024,288,carried_over,2023-10-20,XTO Energy Inc. (Jewett),Jewett,18
+2024,289,carried_over,2023-10-20,XTO Energy Inc. (Donie),Donie,20
+2024,290,carried_over,2023-10-19,"GulfMark Energy, Inc.(Chico)",Chico,6
+2024,291,carried_over,2023-10-19,"GulfMark Energy, Inc.(Electra)",Electra,18
+2024,292,carried_over,2023-10-19,"GulfMark Energy, Inc. (Bowie)",Bowie,15
+2024,293,carried_over,2023-10-19,"GulfMark Energy, Inc.",Gainesville,7
+2024,294,carried_over,2023-10-18,Southwestern Health Resources,Farmers Branch,288
+2024,295,carried_over,2023-10-12,LegalZoom.com,Austin,122
+2024,296,carried_over,2023-10-10,"Mittera Group, Inc.",Carrollton,136
+2024,297,carried_over,2023-10-10,Accenture LLP (Austin),Austin,351
+2024,298,carried_over,2023-10-09,"Reata Pharmaceuticals, Inc.(Legacy)",Plano,113
+2024,299,carried_over,2023-10-09,L3Harris Technologies,Rockwall,268
+2024,300,carried_over,2023-10-09,Fluor Enterprises-M&G Jumbo Project,Corpus Ch,66
+2024,301,carried_over,2023-10-09,American Medical Response (Fort Worth#2),Fort Worth,156
+2024,302,carried_over,2023-10-09,Raytheon Technologies,Dallas,38
+2024,303,carried_over,2023-10-06,Invista-Nylon Chemicals Americas,Orange,239
+2024,304,carried_over,2023-10-04,Parker Hannifan-HVAC Division,Mesquite,76
+2024,305,carried_over,2023-10-02,Stitch Fix,Dallas,558
+2024,306,carried_over,2023-09-21,Owens-Brockway Glass Container Inc.,Waco,300
+2024,307,carried_over,2023-09-19,Off Lease LLC,Katy,103
+2024,308,carried_over,2023-09-19,Compass United,San Antonio,104
+2024,309,carried_over,2023-09-18,Aramark @Trinity Mother Frances Hospital,Tyler,163
+2024,310,carried_over,2023-09-18,Aramark Christus Children's Hospital,San Antonio,71
+2024,311,carried_over,2023-09-18,Aramark Christus Santa Rosa Westover Hills,San Antonio,73
+2024,312,carried_over,2023-09-18,Aramark Christus Hospital St.Elizabeth,Beaumont,87
+2024,313,carried_over,2023-09-18,Aramark Christus St. Michael HospitL,Texarkana,87
+2024,314,carried_over,2023-09-18,Aramark Christus Spohn Shoreline,Corpus Christi,116
+2024,315,carried_over,2023-09-18,Aramark @ Christus Good Shepard Medical Center,Longview,97
+2024,316,carried_over,2023-09-12,Raytheon Technologies,Dallas,27
+2024,317,carried_over,2023-09-08,Watts Regulators Co.,San Antonio,31
+2024,318,carried_over,2023-09-07,ED Tucker Powersports,Ft. Worth,165
+2024,319,carried_over,2023-08-31,"GXO Logistics of Texas Supply Chain, Inc",Wilmer,92
+2024,320,carried_over,2023-08-29,Freedom Graphic Systems Inc.,Grand Prairie,59
+2024,321,carried_over,2023-08-29,Holiday Inn Club Vacations-Pantego,Pantego,56
+2024,322,carried_over,2023-08-25,Carling Technologies,Brownsville,83
+2024,323,carried_over,2023-08-24,VSPOne Dallas,Lewisville,15
+2024,324,carried_over,2023-08-23,Harland Clarke Corp,Grapevine,130
+2024,325,carried_over,2023-08-23,CVS Health (Richardson),Richardson,167
+2024,326,carried_over,2023-08-18,"S&B Plant Services, LTD. (Deer Park)",Deer Park,163
+2024,327,carried_over,2023-08-18,"S&B Plant Services, LTD (Pasadena)",Pasadena,32
+2024,328,carried_over,2023-08-18,"S&B Plant Service, LTD (La Porte)",La Porte,3
+2024,329,carried_over,2023-08-18,"Appfolio, Inc.",Richardson,38
+2024,330,carried_over,2023-08-17,"Wayforth, LLC (Cedar Park)",Cedar Park,10
+2024,331,carried_over,2023-08-17,"Wayforth, LLC (Grapevine)",Grapevine,15
+2024,332,carried_over,2023-08-17,"Wayforth, LLC (Houston)",Houston,16
+2024,333,carried_over,2023-07-14,Bob Evans Foods (Sulphur Springs),Sulphur Springs,94
+2024,334,carried_over,2023-08-08,Honeywell Intelligrated,Arlington,80
+2024,335,carried_over,2023-08-08,"Babylon, Inc",Austin,94
+2024,336,carried_over,2023-08-08,TATA Consultancy Services,Austin,85
+2024,337,carried_over,2023-08-04,"PSW Real Estate, LLC",Austin,87
+2024,338,carried_over,2023-08-03,Regal Rexnord,Mission,78
+2024,339,carried_over,2023-08-03,Compass Group,Sugar Land,153
+2024,340,carried_over,2023-08-01,Yellow Freight (Dallas),Dallas,530
+2024,341,carried_over,2023-08-03,Yellow Freight (Abilene),Abilene,4
+2024,342,carried_over,2023-08-03,Yellow Freight (Fort Worth},Fort Worth,84
+2024,343,carried_over,2023-08-03,Yellow Freight (El Paso),El Paso,45
+2024,344,carried_over,2023-08-03,Yellow Freight (Sherman),Sherman,25
+2024,345,carried_over,2023-08-03,Yellow Freight (Waco),Waco,17
+2024,346,carried_over,2023-08-02,FedEx Supply Chain Logistics & Electronics (Ft. Worth),Fort Worth,280
+2024,347,carried_over,2023-08-01,"Ericsson, Inc.",Plano,64
+2024,348,carried_over,2023-07-27,Vibra Hospital of Desoto,DeSoto,76
+2024,349,carried_over,2023-07-19,Ventra Health,Fort Worth,64
+2024,350,carried_over,2023-07-17,"David's Bridal, LLC (Frisco)",Frisco,53
+2024,351,carried_over,2023-07-17,"David's Bridal, LLC (Arlington)",Arlington,27
+2024,352,carried_over,2023-07-17,"David's Bridal, LLC (Friendswood)",Friendswood,35
+2024,353,carried_over,2023-07-17,"David's Bridal, LLC (610 & San Felipe Shop Center)",Houston,39
+2024,354,carried_over,2023-07-17,"David's Bridal, LLC (San Antonio)",San Antonio,38
+2024,355,carried_over,2023-07-17,"David's Bridal, LLC (Houston North The Woodlands)",Woodlands,41
+2024,356,carried_over,2023-07-17,"David's Bridal, LLC (Hurst)",Hurst,25
+2024,357,carried_over,2023-07-17,"David's Bridal, LLC (North Dallas)",Dallas,33
+2024,358,carried_over,2023-07-17,"David's Bridal, LLC (Mesquite)",Mesquite,27
+2024,359,carried_over,2023-07-17,"David's Bridal, LLC (Beaumont)",Beaumont,21
+2024,360,carried_over,2023-07-17,"David's Bridal, LLC (Lewisville)",Lewisville,28
+2024,361,carried_over,2023-07-17,"David's Bridal, LLC (Tyler)",Tyler,31
+2024,362,carried_over,2023-07-17,"David's Bridal, LLC (McAllen)",McAllen,31
+2024,363,carried_over,2023-07-17,"David's Bridal, LLC (Sugar Land)",Sugar Land,38
+2024,364,carried_over,2023-07-17,"David's Bridal, LLC (North Austin)",Austin,43
+2024,365,carried_over,2023-07-17,"David's Bridal, LLC (Waco)",Waco,30
+2024,366,carried_over,2023-07-17,"David's Bridal, LLC (Corpus Christie)",Corpus Christi,21
+2024,367,carried_over,2023-07-17,"David's Bridal, LLC (Fort Worth)",Fort Worth,29
+2024,368,carried_over,2023-07-17,"David's Bridal, LLC (Abilene)",Abilene,19
+2024,369,carried_over,2023-07-17,"David's Bridal, LLC (San Antonio Bexar County)",San Antonio,25
+2024,370,carried_over,2023-07-17,"David's Bridal, LLC (College Station)",College Station,14
+2024,371,carried_over,2023-07-17,"David's Bridal, LLC (El Paso)",El Paso,26
+2024,372,carried_over,2023-07-17,"David's Bridal, LLC (Austin South)",Austin,26
+2024,373,carried_over,2023-07-17,"David's Bridal, LLC (Lubbock)",Lubbock,31
+2024,374,carried_over,2023-07-05,S&B Industry Inc.,Fort Worth,115
+2024,375,carried_over,2023-06-29,AAC Holding Corporation,Dallas,188
+2024,376,carried_over,2023-06-29,Management Training Corporation (Sanders Estes Unit),Venus,120
+2024,377,carried_over,2023-06-29,"Aramark Campus, LLC at New Braunfels ISD",New Braunfels,59
+2024,378,carried_over,2023-06-27,"Packers Sanitation Services, Inc. (PSSI) Center, Texas",Center,93
+2024,379,carried_over,2023-06-27,Management & Training Corporation (Cleveland TX),Cleveland,107
+2024,380,carried_over,2023-06-27,"Federal Heath Sign Company, LLC",Euless,47
+2024,381,carried_over,2023-06-27,Management & Training Corporation (MTC) - Diboll,Diboll,101
+2024,382,carried_over,2023-06-23,Cognizant Technology Solutions,Austin,56
+2024,383,carried_over,2023-06-15,Accenture Austin),Austin,218
+2024,384,carried_over,2023-06-15,"Neilsen and Bainbridge, LLC",Austin,116
+2024,385,carried_over,2023-06-15,Southeast Service Corporation (Bastrop Independent School District),Bastrop,91
+2024,386,carried_over,2023-06-14,Nucor Steel (Longview),Longview,173
+2024,387,carried_over,2023-06-08,Federal Express Corporation (Temple),Temple,58
+2024,388,carried_over,2023-06-07,Chartwells (Midland ISD),Midland,74
+2024,389,carried_over,2023-06-01,Attala Steele Industries (Hilsboro Plant),Hillsboro,126
+2024,390,carried_over,2023-05-30,"Diversified Technical Services, INC. (San Antonio)",San Antonio,137
+2024,391,carried_over,2023-05-25,Scribe Media LLC,Austin,90
+2024,392,carried_over,2023-05-22,Central Garden & Pet (Manufacturing),Athens,80
+2024,393,carried_over,2023-05-18,Wipro,Austin,64
+2024,394,carried_over,2023-05-17,[24]7.ai,Dallas,69
+2024,395,carried_over,2023-05-16,USAA - (San Antonio) Fredericksburg Rd.,San Antonio,235
+2024,396,carried_over,2023-05-16,Accenture LLP (Austin),Austin,549
+2024,397,carried_over,2023-05-16,Durham School Services-Brenham,Brenham,81
+2024,398,carried_over,2023-05-15,ABM Industries at the University of Texas San Antonio,San Antonio,86
+2024,399,carried_over,2023-05-10,"Bedding Acquisition, LLC (Grand Prairie Plant)",Grand Prairie,23
+2024,400,carried_over,2023-05-10,"GXO Logistics of Texas, LLC (Fort Worth) Comcast Facility",Fort Worth,105
+2024,401,carried_over,2023-05-10,Village Farms,Monahans,27
+2024,402,carried_over,2023-05-08,Aventi Technologies,Carrollton,272
+2024,403,carried_over,2023-05-03,DHL Supply Chain - Missouri City,Missouri City,123
+2024,404,carried_over,2023-05-03,DHL Supply Chain - Sugar Land,Sugar Land,29
+2024,405,carried_over,2023-05-03,"Makita U.S.A., Inc. Distribution Center",Wilmer,4
+2024,406,carried_over,2023-05-03,"Makita U.S.A., Inc. Factory Service Center",Houston,7
+2024,407,carried_over,2023-04-25,Stanley Black & Decker-Fort Worth,Fort Worth,175
+2024,408,carried_over,2023-04-20,Walmart #4795 Grapevine,Grapevine,133
+2024,409,carried_over,2023-04-19,"HCS Renewable Energy, LLC",El Campo,62
+2024,410,carried_over,2023-04-18,"Packers Sanitation Services- Cactus, Texas",Cactus,113
+2024,411,carried_over,2023-04-05,Aramark Campus LLC Trininty University (San Antonio),San Antonio,120
+2024,412,carried_over,2023-04-06,"Premier Auto Management, LLC",El Paso,12
+2024,413,carried_over,2023-04-05,Chalk Mountain Services of Texas LLC,Kermit,98
+2024,414,carried_over,2023-04-05,Hunter Douglas Fabrication Company (Custom Brands Group),McKinney,100
+2024,415,carried_over,2023-04-04,"Molecular Templates, Inc. (MTEM)",Austin,84
+2024,416,carried_over,2023-04-03,Ibex Global Solutions (San Antonio),San Antonio,227
+2024,417,carried_over,2023-03-31,Walmart #1258,Fort Worth,1047
+2024,418,carried_over,2023-03-22,"Saten, Inc.",Fort Worth,54
+2024,419,carried_over,2023-03-15,Ibase Operations Corporation,Austin,81
+2024,420,carried_over,2023-03-14,Trellis Company,Round Rock,105
+2024,421,carried_over,2023-03-20,"Penske Logistics, LLC-Keller",Keller,152
+2024,422,carried_over,2023-03-08,"Security Specialists, Inc (Austin)",Austin,240
+2024,423,carried_over,2023-03-03,"Southwest General Hospital, LP",San Antonio,827
+2024,424,carried_over,2023-03-02,EP Lamination,El Paso,53
+2024,425,carried_over,2023-02-28,Interceramic Austin Showroom,Austin,17
+2024,426,carried_over,2023-02-28,Interceramic Fort Worth Showroom,Fort Worth,12
+2024,427,carried_over,2023-02-28,Interceramic Manufacturing Facility,Garland,161
+2024,428,carried_over,2023-02-28,Interceramic Tile & Stone Gallery,Dallas,15
+2024,429,carried_over,2023-02-27,Interceramic Corporate Office and Distribution Center,Carrollton,118
+2024,430,carried_over,2023-02-27,Interceramic Houston Showroom (Clay Road),Houston,35
+2024,431,carried_over,2023-02-27,Interceramic Houston-Spring Showroom,Spring,7
+2024,432,carried_over,2023-02-27,Interceramic Plano Showroom,Plano,4
+2024,433,carried_over,2023-02-27,Interceramic San Antonio Showroom,San Antonio,19
+2024,434,carried_over,2023-02-27,SNL Distribution Services Corporation,Denton,60
+2024,435,carried_over,2023-02-27,"TuSimple, Inc. (Fort Worth)",Fort Worth,10
+2024,436,carried_over,2023-02-27,"TuSimple, Inc. (Hutchins)",Hutchins,10
+2024,437,carried_over,2023-02-23,Boston Scientific Corporation,Houston,120
+2024,438,carried_over,2023-02-16,Deer Park Nursing and Rehab Center LLC,Deer Park,40
+2024,439,carried_over,2023-02-16,TaskUs (San Antonio),San Antonio,186
+2024,440,carried_over,2023-02-21,"Wix.com, Inc.",Austin,100
+2024,441,carried_over,2023-02-15,St. Mark's Medical Center,La Grange,64
+2024,442,carried_over,2023-02-08,Walmart Store #7310,Katy,92
+2024,443,carried_over,2023-02-07,"Misfits Market Technologies, INC (Fullfillment Center)",Fort Worth,121
+2024,444,carried_over,2023-02-07,"Skorpios Technologies, Inc.",Austin,60
+2024,445,carried_over,2023-02-07,Packaging Corporation of America (Woodway),Woodway,65
+2024,446,carried_over,2023-02-07,Owens Corning Amarillo Facility,Amarillo,200
+2024,447,carried_over,2023-01-31,"Transde,v Inc,",Lancaster,83
+2024,448,carried_over,2023-01-31,"Bedding Acquisition, LLC",Grand Prairie,74
+2024,449,carried_over,2023-02-02,Georgia Pacific Gypsum,Quanah,158
+2024,450,carried_over,2023-02-02,"PTW Energy Services, Inc.",Midland,9
+2024,451,carried_over,2023-02-02,Eddy Foods,Yoakum,140
+2024,452,carried_over,2023-01-31,Owens-Brockway Glass Container Inc.,Waco,90
+2024,453,carried_over,2023-01-27,"ABM Texas General Services, Inc",Austin,255
+2024,454,carried_over,2023-01-20,Sumitomo Electric Wiring Systems,El Paso,110
+2024,455,carried_over,2023-01-25,Service Experts,Richardson,76
+2024,456,carried_over,2023-01-25,Bed Bath and Beyond (Lewisville),Lewisville,374
+2024,457,carried_over,2023-01-24,State Farm at City Line Building 1-4,Richardson,125
+2024,458,carried_over,2023-01-19,Genpact LLC,Richardson,964
+2024,459,carried_over,2023-01-16,The Pictsweet Company,San Antonio,77
+2024,460,carried_over,2023-01-12,"RateGenius Loan Services, Inc.",Austin,139
+2024,461,carried_over,2023-01-11,Ryder Inc.,Austin,801
+2024,462,carried_over,2023-01-10,TUSimple,Dallas,76
+2024,463,carried_over,2023-01-09,Southwest Key Programs-Casa Blanca,San Antonio,85
+2024,464,carried_over,2023-01-05,Information Technology Coalition Inc. (Irving),Irving,370
+2024,465,carried_over,2023-01-06,"Monitronics International, Inc. dba Brinks Home",Dallas,20
+2025,11,superseded,2025-11-26,"Tyson Foods, Inc. (Amarillo B-Shift Operations",Amarillo,1761
