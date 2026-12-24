@@ -1,5 +1,7 @@
 # Texas WARN pipeline
 
+[![check](https://github.com/dataandbytes/texas-warn-pipeline/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/dataandbytes/texas-warn-pipeline/actions/workflows/check.yml) [![MIT licence](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
+
 Texas employers must tell the state before a large layoff. This project takes those public notices from the state's spreadsheets to a tested Power BI report, and gives the same result every time it runs.
 
 ![Overview page](docs/images/overview.png)
@@ -68,3 +70,7 @@ More detail: [data dictionary](docs/data-dictionary.md) · [design decisions](do
 This rebuilds my 2024 project, [PowerBiProjects](https://github.com/dataandbytes/PowerBiProjects). Its two pages gave different totals for 2023. The gap, 973 jobs, equals the notices filed in 2022 for layoffs in 2023.
 
 Source: [Texas Workforce Commission WARN notices](https://www.twc.texas.gov/data-reports/warn-notice).
+
+## Licence
+
+The code is under the [MIT licence](LICENSE). It does not cover the state's workbooks in `data/raw`, which come from the Texas Workforce Commission, or the base theme file, which comes from Microsoft Power BI Desktop.

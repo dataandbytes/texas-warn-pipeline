@@ -2,6 +2,8 @@
 name = "texas-warn"
 version = "0.1.0"
 description = "Texas WARN layoff notices: from state spreadsheets to a tested Power BI report"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.11"
 dependencies = ["openpyxl==3.1.5"]
 
