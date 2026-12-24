@@ -4,6 +4,8 @@
 
 Texas employers must tell the state before a large layoff. This project takes those public notices from the state's spreadsheets to a tested Power BI report, and gives the same result every time it runs.
 
+**Watch the five-minute walkthrough:** [I Added Up 7 Excel Files. The Total Was Wrong by 26,153](https://youtu.be/u7H-2oBBVxM)
+
 ![Overview page](docs/images/overview.png)
 
 ## Why it needs a pipeline
