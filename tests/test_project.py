@@ -37,6 +37,11 @@ def test_two_builds_are_identical(built, tmp_path):
     assert cli.outputs(tmp_path) == cli.outputs(built[1])
 
 
+def test_build_stamp_order_does_not_depend_on_the_system(built):
+    names = list(json.loads((built[1] / "powerbi" / report.STAMP).read_text(encoding="utf-8")))
+    assert names == sorted(names)
+
+
 def test_committed_outputs_are_up_to_date(built):
     assert cli.outputs(ROOT) == cli.outputs(built[1])
 

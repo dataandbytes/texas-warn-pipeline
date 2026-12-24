@@ -323,7 +323,8 @@ def generated(folder: Path) -> list[Path]:
     """Every file the build owns. Desktop's own cache (.pbi) is not one of them."""
     if not folder.exists():
         return []
-    return sorted(p for p in folder.rglob("*") if p.is_file() and ".pbi" not in p.relative_to(folder).parts)
+    # Sorted as text: Windows sorts paths ignoring case and Linux does not.
+    return sorted((p for p in folder.rglob("*") if p.is_file() and ".pbi" not in p.relative_to(folder).parts), key=lambda p: p.as_posix())
 
 
 def fingerprints(folder: Path) -> dict[str, str]:
