@@ -27,6 +27,12 @@ The failed task names the stage, and its log gives the reason. If the download, 
 
 Use `uv run texas-warn run --no-fetch` to try again from the saved files, without downloading.
 
+## Alerts
+
+Set `TEXAS_WARN_ALERT_URL` before starting `serve`. Restart `serve` after changing it. The [Apprise wiki](https://github.com/caronc/apprise/wiki) lists the address format for each service, and several addresses can be separated by spaces. Run `uv run texas-warn test-alert` after every change.
+
+An alert is sent when a run fails or crashes, after any download retries. If the alert itself cannot be sent, the run's log says `No alert was sent`. Nothing is sent if the PC is off or `serve` has stopped, because no run starts.
+
 ## Go back to the last committed version
 
 This discards every uncommitted change in both folders, so look at `git status` first.
@@ -48,6 +54,7 @@ git restore data powerbi
 | Source files | `data/sources.toml` | One link per year |
 | Schedule | `serve --cron` | `0 7 * * 1`, Texas time |
 | Prefect server | `PREFECT_API_URL` | None. `run` starts a temporary server; `serve` needs a real one |
+| Alert address | `TEXAS_WARN_ALERT_URL` | None, so no alerts |
 | Download retries | `flow.py` | 3, after 5, 30 and 120 seconds |
 | Downloads at once | `flow.py` | 3 |
 

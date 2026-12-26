@@ -98,6 +98,7 @@ def main(argv=None) -> int:
     r.add_argument("--force", action="store_true", help="overwrite report files edited since the last build")
     s = sub.add_parser("serve", help="run the flow on a schedule (needs a Prefect server)")
     s.add_argument("--cron", default="0 7 * * 1", help="when to run, Texas time (default: Mondays at 07:00)")
+    sub.add_parser("test-alert", help="send a test message to the address that failed runs are reported to")
     a = p.parse_args(argv)
     if not (a.root / "data" / "sources.toml").exists():
         print(f"Stopped: {a.root} is not the project folder. Go there first, or use --root", file=sys.stderr)
@@ -112,9 +113,9 @@ def main(argv=None) -> int:
         elif a.command == "flip":
             pipeline(a.root, a.out, True, year=min(source.load_sources(a.root / "data")[1]), basis="Layoff date")
             print("Built", a.out)
-        elif a.command in ("run", "serve"):
+        elif a.command in ("run", "serve", "test-alert"):
             try:
-                from . import flow  # Prefect is optional, and slow to import
+                from . import alerts, flow  # Prefect is optional, and slow to import
             except ModuleNotFoundError as e:
                 if e.name != "prefect":
                     raise
@@ -122,8 +123,11 @@ def main(argv=None) -> int:
                 return 1
             if a.command == "run":
                 flow.texas_warn(a.root.resolve(), fetch=not a.no_fetch, allow_shrink=a.allow_shrink, force=a.force)
-            else:
+            elif a.command == "serve":
                 flow.serve(a.root.resolve(), a.cron)
+            else:
+                alerts.send("Texas WARN pipeline: test alert", "Alerts are working. No run has failed.", "info")
+                print("Test alert sent")
         else:
             diff = check(a.root)
             if diff:

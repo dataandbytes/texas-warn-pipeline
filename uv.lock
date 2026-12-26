@@ -1219,8 +1219,8 @@ name = "pendulum"
 version = "3.3.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "python-dateutil" },
-    { name = "tzdata" },
+    { name = "python-dateutil", marker = "python_full_version < '3.15'" },
+    { name = "tzdata", marker = "python_full_version < '3.15'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/d8/3f/345b5bc712ce806f3b5fbce6eea141f46713b2c1a7654eaead1b2593d5a1/pendulum-3.3.0.tar.gz", hash = "sha256:9aceb5b24e9f55381df08187397e88546b5ba82f698b741cbf1a05c5e2369116", size = 87458, upload-time = "2026-10-12T20:54:11.461Z" }
 wheels = [
@@ -2425,6 +2425,7 @@ dependencies = [
 
 [package.optional-dependencies]
 orchestrate = [
+    { name = "apprise" },
     { name = "prefect" },
 ]
 
@@ -2436,6 +2437,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "apprise", marker = "extra == 'orchestrate'", specifier = ">=1.9,<3" },
     { name = "openpyxl", specifier = "==3.1.5" },
     { name = "prefect", marker = "extra == 'orchestrate'", specifier = ">=3.4,<4" },
 ]

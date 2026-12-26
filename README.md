@@ -73,6 +73,7 @@ To see the report, open `powerbi/TexasWARN.pbip` in Power BI Desktop and select 
 |---|---|
 | `uv run texas-warn run` | Runs the whole pipeline once as a Prefect flow. Add `--no-fetch` to stay offline |
 | `uv run texas-warn serve` | Runs that flow on a schedule |
+| `uv run texas-warn test-alert` | Sends a test message to the address that failed runs are reported to |
 | `uv run texas-warn fetch` | Downloads the latest state files. Follow it with `build` |
 | `uv run texas-warn build` | Rebuilds the CSVs and the report from the saved files |
 | `uv run texas-warn check` | Proves the committed outputs match a fresh rebuild |
@@ -101,6 +102,17 @@ uv run texas-warn serve
 
 The flow then runs every Monday at 07:00 Texas time, one run at a time. Use `--cron` for another schedule. Runs, logs and artifacts are at <http://127.0.0.1:4200>.
 
+### Failure alerts
+
+If a run fails or crashes, the pipeline sends a message with the reason and a link to the logs. It can go to email, Slack, Teams, Discord and [many others](https://github.com/caronc/apprise/wiki). Set the address in the window that runs `serve`, before you start it, and test it:
+
+```powershell
+$env:TEXAS_WARN_ALERT_URL = "<your address>"
+uv run texas-warn test-alert
+```
+
+The address usually contains a password or token, so do not commit it. Without an address, `serve` warns you when it starts.
+
 The [operations runbook](docs/operations.md) covers failures, recovery and adding a new year.
 
 ## Controls
@@ -114,17 +126,18 @@ The [operations runbook](docs/operations.md) covers failures, recovery and addin
 | Rows or jobs go missing in cleaning | Every file must equal kept plus excluded, for both rows and jobs |
 | A value the rules do not cover | The run stops and names the row or value |
 | A build fails halfway | The old outputs are put back |
+| A run fails and nobody notices | An alert goes out with the reason and a link to the logs |
 | Someone edited the report by hand | The build stops rather than overwrite it |
 | Results differ between machines | Versions are locked, and GitHub rebuilds everything on Windows and Linux |
 
-The pipeline reads public files and needs no passwords or keys.
+The pipeline reads public files and needs no passwords or keys. The only secret is the alert address, which is read from the environment and never logged.
 
 ## Testing
 
 1. **Rules:** each cleaning rule has its own test on small invented files.
 2. **Real data:** a separate reading of the workbooks, sharing no code with the pipeline, must reach the same totals.
 3. **Repeatability:** two builds must be identical to each other and to the committed files.
-4. **Orchestration:** the Prefect flow must produce the committed files too, retry a failed download, and load nothing when a check fails.
+4. **Orchestration:** the Prefect flow must produce the committed files too, retry a failed download, and load nothing when a check fails. A failed run must send an alert.
 5. **Power BI:** `scripts/verify.ps1` opens the report, refreshes it, and compares its figures with answers worked out in Python. It needs Windows and Power BI Desktop, so it runs on a PC and not on GitHub. Run `scripts/setup-tools.ps1` once first.
 
 The first four run on GitHub for every pull request and every push to `main`.
@@ -139,6 +152,7 @@ src/texas_warn/
   model.py       load: the Power BI data model
   report.py      load: the Power BI pages
   flow.py        the Prefect flow
+  alerts.py      messages about failed runs
   cli.py         the commands
 data/            raw, reference and curated data
 powerbi/         the generated Power BI project
@@ -154,7 +168,7 @@ scripts/         Power BI checks for Windows
 **The deployment.** The setup above runs on one machine. Before a team relies on it, it needs:
 
 - a Prefect server that is always on, with sign-in and a backed-up database, or Prefect Cloud
-- alerts when a run fails
+- a check that runs are happening at all, because a PC that is switched off cannot send an alert
 - a step that commits or publishes new outputs, because the flow only updates local files
 - a scheduled refresh in the Power BI service, if the report is shared there
 
