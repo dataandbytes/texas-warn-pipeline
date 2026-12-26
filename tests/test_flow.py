@@ -1,5 +1,8 @@
 """The Prefect flow gives the same result as the plain commands, and stops where it should."""
+import json
 import shutil
+import threading
+from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
 import pytest
@@ -7,7 +10,7 @@ from helpers import row, workbook
 from prefect.settings import PREFECT_API_URL, temporary_settings
 from prefect.testing.utilities import prefect_test_harness
 
-from texas_warn import cli, flow, source
+from texas_warn import alerts, cli, flow, source
 
 ROOT = Path(__file__).parents[1]
 
@@ -16,6 +19,33 @@ ROOT = Path(__file__).parents[1]
 def prefect():
     with prefect_test_harness(server_startup_timeout=120):
         yield
+
+
+@pytest.fixture
+def inbox(monkeypatch):
+    """A real web server on this machine that receives the alerts."""
+    got = []
+
+    class Handler(BaseHTTPRequestHandler):
+        def do_POST(self):
+            got.append(json.loads(self.rfile.read(int(self.headers["Content-Length"]))))
+            self.send_response(200)
+            self.end_headers()
+
+        def log_message(self, *_):
+            pass
+    server = HTTPServer(("127.0.0.1", 0), Handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    monkeypatch.setenv(alerts.SETTING, f"json://127.0.0.1:{server.server_port}/secret-token")
+    yield got
+    server.shutdown()
+    server.server_close()
+
+
+@pytest.fixture(autouse=True)
+def no_real_alerts(monkeypatch):
+    """Never send test failures to the address set on this machine."""
+    monkeypatch.delenv(alerts.SETTING, raising=False)
 
 
 @pytest.fixture
@@ -78,3 +108,36 @@ def test_serve_without_a_server_says_what_to_do(capsys):
     with temporary_settings(restore_defaults={PREFECT_API_URL}):
         assert cli.main(["--root", str(ROOT), "serve"]) == 1
     assert "prefect server start" in capsys.readouterr().err
+
+
+def test_a_failed_run_sends_one_alert_with_the_reason(project, website, inbox):
+    website[max(website)] = b"<html>Not found</html>"
+    with pytest.raises(source.SourceError):
+        flow.texas_warn(project)
+    assert len(inbox) == 1
+    assert "failed" in inbox[0]["title"] and "not a readable Excel workbook" in inbox[0]["message"]
+
+
+def test_a_good_run_sends_nothing(project, website, inbox):
+    flow.texas_warn(project)
+    assert inbox == []
+
+
+def test_a_broken_alert_does_not_hide_the_real_error(project, website, monkeypatch, caplog):
+    monkeypatch.setenv(alerts.SETTING, "json://127.0.0.1:1/secret-token")
+    website[max(website)] = b"<html>Not found</html>"
+    with pytest.raises(source.SourceError, match="not a readable"):
+        flow.texas_warn(project)
+    assert "No alert was sent" in caplog.text
+    assert "secret-token" not in caplog.text
+
+
+def test_test_alert_command(inbox, capsys, monkeypatch):
+    command = ["--root", str(ROOT), "test-alert"]
+    assert cli.main(command) == 0 and len(inbox) == 1
+    monkeypatch.setenv(alerts.SETTING, "nonsense-secret")
+    assert cli.main(command) == 1
+    monkeypatch.delenv(alerts.SETTING)
+    assert cli.main(command) == 1
+    err = capsys.readouterr().err
+    assert "Apprise understands" in err and "is not set" in err and "secret" not in err

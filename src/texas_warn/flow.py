@@ -13,7 +13,7 @@ from prefect.settings import PREFECT_API_URL
 from prefect.task_runners import ThreadPoolTaskRunner
 
 # Absolute imports: `serve` loads this file by its path, where relative imports do not work.
-from texas_warn import clean, cli, source
+from texas_warn import alerts, clean, cli, source
 
 
 # Only the network is worth retrying. Every other step gives the same answer each time.
@@ -66,7 +66,8 @@ def publish(tables: dict[str, list[dict]]) -> None:
 
 
 # Three downloads at a time, to be polite to the state's website.
-@flow(name="texas-warn", task_runner=ThreadPoolTaskRunner(max_workers=3))
+@flow(name="texas-warn", task_runner=ThreadPoolTaskRunner(max_workers=3),
+      on_failure=[alerts.run_failed], on_crashed=[alerts.run_failed])
 def texas_warn(root: Path, fetch: bool = True, allow_shrink: bool = False, force: bool = False) -> None:
     """Extract, transform, load, verify. With fetch=False it starts from the saved workbooks."""
     data = root / "data"
@@ -85,5 +86,7 @@ def serve(root: Path, cron: str) -> None:
     if not PREFECT_API_URL.value():  # Prefect would only warn, then wait for ever without running anything
         raise ValueError("no Prefect server. Run `prefect server start` in another window, set PREFECT_API_URL "
                          "to the address it prints, then try again")
+    if alerts.channel() is None:
+        print(f"Warning: {alerts.SETTING} is not set, so nobody will be told if a run fails")
     texas_warn.serve(name="scheduled", schedule=Cron(cron, timezone="America/Chicago"), parameters={"root": str(root)},
                      limit=1)  # two runs at once would write to the same files
