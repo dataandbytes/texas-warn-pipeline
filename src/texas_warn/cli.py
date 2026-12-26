@@ -29,14 +29,21 @@ def swap(stage: Path, out: Path) -> None:
                       f"and any window open on its folder, then build again ({e})") from e
 
 
-def pipeline(root: Path, out: Path, force: bool = False, **switches) -> dict:
-    """Saved workbooks in, CSVs and Power BI project out."""
-    data = root / "data"
-    tables = clean.clean(source.read_raw(data), clean.load_aliases(data / "reference" / "aliases.csv"))
+def aliases(data: Path) -> dict[tuple[str, str], str]:
+    return clean.load_aliases(data / "reference" / "aliases.csv")
+
+
+def validated(tables: dict) -> dict:
+    """The same tables, or an error listing every problem."""
     bad = validate.problems(tables)
     if bad:
         raise clean.DataError("validation failed:\n  " + "\n  ".join(bad))
-    retrieved = max(e["retrieved_at"] for e in source.load_manifest(data).values())[:10]
+    return tables
+
+
+def load(tables: dict, root: Path, out: Path, force: bool = False, **switches) -> None:
+    """Write the CSVs and the Power BI project, all of them or none."""
+    retrieved = max(e["retrieved_at"] for e in source.load_manifest(root / "data").values())[:10]
     report.guard(out / "powerbi", force)
     out.mkdir(parents=True, exist_ok=True)
     stage = Path(tempfile.mkdtemp(prefix=".build-", dir=out))
@@ -46,7 +53,18 @@ def pipeline(root: Path, out: Path, force: bool = False, **switches) -> dict:
         swap(stage, out)
     finally:
         shutil.rmtree(stage, ignore_errors=True)
+
+
+def pipeline(root: Path, out: Path, force: bool = False, **switches) -> dict:
+    """Saved workbooks in, CSVs and Power BI project out."""
+    data = root / "data"
+    tables = validated(clean.clean(source.read_raw(data), aliases(data)))
+    load(tables, root, out, force, **switches)
     return tables
+
+
+def summary(t: dict) -> str:
+    return f"{len(t['notices']):,} notices, {sum(n['jobs'] or 0 for n in t['notices']):,} jobs, {len(t['excluded'])} rows excluded"
 
 
 def outputs(root: Path) -> dict[str, bytes]:
@@ -74,6 +92,12 @@ def main(argv=None) -> int:
     f = sub.add_parser("flip", help="build a copy with both page switches in another position, for verify.ps1 -Root")
     f.add_argument("out", type=Path)
     sub.add_parser("check", help="prove that the committed outputs match a fresh rebuild")
+    r = sub.add_parser("run", help="fetch, build and check as one Prefect flow")
+    r.add_argument("--no-fetch", action="store_true", help="start from the saved workbooks, without the internet")
+    r.add_argument("--allow-shrink", action="store_true", help="accept a workbook with fewer rows than last time")
+    r.add_argument("--force", action="store_true", help="overwrite report files edited since the last build")
+    s = sub.add_parser("serve", help="run the flow on a schedule (needs a Prefect server)")
+    s.add_argument("--cron", default="0 7 * * 1", help="when to run, Texas time (default: Mondays at 07:00)")
     a = p.parse_args(argv)
     if not (a.root / "data" / "sources.toml").exists():
         print(f"Stopped: {a.root} is not the project folder. Go there first, or use --root", file=sys.stderr)
@@ -83,11 +107,23 @@ def main(argv=None) -> int:
             print("\n".join(source.fetch(a.root / "data", allow_shrink=a.allow_shrink)))
         elif a.command == "build":
             t = pipeline(a.root, a.root, a.force)
-            print(f"{len(t['notices']):,} notices, {sum(n['jobs'] or 0 for n in t['notices']):,} jobs, {len(t['excluded'])} rows excluded")
+            print(summary(t))
             print("Open", a.root / "powerbi" / f"{report.NAME}.pbip")
         elif a.command == "flip":
             pipeline(a.root, a.out, True, year=min(source.load_sources(a.root / "data")[1]), basis="Layoff date")
             print("Built", a.out)
+        elif a.command in ("run", "serve"):
+            try:
+                from . import flow  # Prefect is optional, and slow to import
+            except ModuleNotFoundError as e:
+                if e.name != "prefect":
+                    raise
+                print("Stopped: this command needs Prefect. Install texas-warn[orchestrate]", file=sys.stderr)
+                return 1
+            if a.command == "run":
+                flow.texas_warn(a.root.resolve(), fetch=not a.no_fetch, allow_shrink=a.allow_shrink, force=a.force)
+            else:
+                flow.serve(a.root.resolve(), a.cron)
         else:
             diff = check(a.root)
             if diff:

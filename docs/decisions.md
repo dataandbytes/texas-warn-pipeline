@@ -18,4 +18,6 @@
 
 **Generate the report from code.** The report is text, so changes can be reviewed like any other code. The data is embedded one row per line, which avoids broken file paths and keeps differences readable. This suits a few thousand rows; a much larger source should be read from a database.
 
-**Keep the tools small.** One Python library reads Excel. A scheduler, containers and a cloud database would add upkeep without improving a source this size.
+**Keep the tools small.** One Python library reads Excel. Containers and a cloud database would add upkeep without improving a source this size.
+
+**Orchestrate with Prefect, but do not depend on it.** The state updates its files in place, so someone has to look for changes. A Prefect flow does that on a schedule, retries failed downloads and keeps a history of runs. Its tasks only call the functions that `fetch`, `build` and `check` use, so both routes give the same bytes, and a test proves it. Only downloads are retried, because every other step gives the same answer each time. Prefect is an optional extra, so the plain commands work without it.
